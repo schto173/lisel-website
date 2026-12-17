@@ -1,0 +1,16 @@
+# Base service. For Traefik add docker-compose.traefik.yml, e.g. in .env:
+#   COMPOSE_FILE=docker-compose.yml:docker-compose.traefik.yml
+services:
+  web:
+    build: .
+    container_name: ${STACK:-lisel}-web
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATA_DIR: /data
+      PORT: "3000"
+    volumes:
+      - lisel-data:/data
+
+volumes:
+  lisel-data:
